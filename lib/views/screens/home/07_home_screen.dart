@@ -168,6 +168,92 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
+             SizedBox(height: 20),
+            const Text('أدوات إضافية', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: Card(
+                    child: InkWell(
+                      onTap: () => Navigator.pushNamed(context, RoutesConfig.chatList),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        child: const Column(
+                          children: [
+                            Icon(Icons.chat, size: 40, color: Colors.blue),
+                            SizedBox(height: 10),
+                            Text('المحادثات', style: TextStyle(fontSize: 14), textAlign: TextAlign.center),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Card(
+                    child: InkWell(
+                      onTap: () => Navigator.pushNamed(context, RoutesConfig.appointments),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        child: const Column(
+                          children: [
+                            Icon(Icons.calendar_today, size: 40, color: Colors.orange),
+                            SizedBox(height: 10),
+                            Text('المواعيد', style: TextStyle(fontSize: 14), textAlign: TextAlign.center),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: Card(
+                    child: InkWell(
+                      onTap: () => Navigator.pushNamed(context, RoutesConfig.medications),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        child: const Column(
+                          children: [
+                            Icon(Icons.medication, size: 40, color: Colors.red),
+                            SizedBox(height: 10),
+                            Text('الأدوية', style: TextStyle(fontSize: 14), textAlign: TextAlign.center),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Card(
+                    child: InkWell(
+                      onTap: () => Navigator.pushNamed(context, RoutesConfig.goals),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        child: const Column(
+                          children: [
+                            Icon(Icons.emoji_events, size: 40, color: Colors.green),
+                            SizedBox(height: 10),
+                            Text('الأهداف', style: TextStyle(fontSize: 14), textAlign: TextAlign.center),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),

@@ -46,15 +46,18 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     
     final prefs = await SharedPreferences.getInstance();
     final isFirstTime = prefs.getBool(AppConfig.keyFirstTime) ?? true;
-    final authController = context.read<AuthController>();
     
+    if (isFirstTime) {
+      Navigator.pushReplacementNamed(context, RoutesConfig.login);
+      return;
+    }
+    
+    final authController = context.read<AuthController>();
     await authController.checkLoginStatus();
     
     if (!mounted) return;
     
-    if (isFirstTime) {
-      Navigator.pushReplacementNamed(context, RoutesConfig.onboarding);
-    } else if (authController.isLoggedIn) {
+    if (authController.isLoggedIn) {
       Navigator.pushReplacementNamed(context, RoutesConfig.main);
     } else {
       Navigator.pushReplacementNamed(context, RoutesConfig.login);

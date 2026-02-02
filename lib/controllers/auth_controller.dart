@@ -8,14 +8,18 @@ class AuthController extends ChangeNotifier {
   UserModel? _currentUser;
   bool _isLoggedIn = false;
   bool _isLoading = false;
+  String _userRole = AppConfig.rolePatient; // أضف هذا السطر
   
   UserModel? get currentUser => _currentUser;
   bool get isLoggedIn => _isLoggedIn;
   bool get isLoading => _isLoading;
+  String get userRole => _userRole; // أضف هذا السطر
+  bool get isDoctor => _userRole == AppConfig.roleDoctor; // أضف هذا السطر
   
-  Future<void> checkLoginStatus() async {
+ Future<void> checkLoginStatus() async {
     final prefs = await SharedPreferences.getInstance();
     final userId = prefs.getString(AppConfig.keyUserId);
+    _userRole = prefs.getString(AppConfig.keyUserRole) ?? AppConfig.rolePatient; // أضف هذا السطر
     
     if (userId != null) {
       final userName = prefs.getString(AppConfig.keyUserName) ?? '';
